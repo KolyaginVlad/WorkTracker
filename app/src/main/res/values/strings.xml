@@ -55,9 +55,9 @@
     <string name="start_offset">Offset from start work period</string>
     <string name="end_offset">Offset from end work period</string>
     <string name="time_dinner">Time dinnering</string>
-    <string name="apply">APPLY</string>
+    <string name="apply">OK</string>
     <string name="cancel">CANCEL</string>
-    <string name="statistic_for_date">Statistic for %s - %s</string>
+    <string name="statistic_for_date">Statistic for %1$s - %2$s</string>
     <string name="time_for_working">time at work</string>
     <string name="time_for_plan_break">time for scheduled breaks</string>
     <string name="time_for_unplan_break">time for unscheduled breaks</string>

@@ -10,20 +10,20 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.ButtonDefaults
-import androidx.compose.material.Card
-import androidx.compose.material.Icon
-import androidx.compose.material.MaterialTheme
-import androidx.compose.material.OutlinedButton
-import androidx.compose.material.ProvideTextStyle
-import androidx.compose.material.Text
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.ProvideTextStyle
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.Preview
@@ -84,13 +84,13 @@ private fun WorkDay(
     onAddPeriod: (DayOfWeek) -> Unit,
     onDinnerChange: (DayOfWeek, Boolean) -> Unit,
     modifier: Modifier = Modifier,
-    contentColor: Color = MaterialTheme.colors.primaryVariant,
+    contentColor: Color = MaterialTheme.colorScheme.primary,
 ) {
     Card(
         modifier = modifier,
         shape = RoundedCornerShape(40.dp),
-        backgroundColor = OnPrimaryHighEmphasis,
-        elevation = 0.dp
+        colors = CardDefaults.cardColors(containerColor = OnPrimaryHighEmphasis),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
         Column(
             modifier = Modifier
@@ -104,14 +104,14 @@ private fun WorkDay(
             ) {
                 Text(
                     text = stringResource(id = dayWorkInfo.day.toShortStringId()),
-                    style = MaterialTheme.typography.h4,
+                    style = MaterialTheme.typography.headlineMedium,
                     modifier = Modifier.weight(1F),
                     color = contentColor
                 )
                 Text(
                     text = dayWorkInfo.timeWithOutConflux.toString(),
                     color = contentColor,
-                    style = MaterialTheme.typography.h4,
+                    style = MaterialTheme.typography.headlineMedium,
                 )
             }
             Spacer(size = 5.dp)
@@ -185,18 +185,17 @@ private fun ColumnScope.Periods(
     modifier: Modifier,
     onClickPeriod: (DayOfWeek, WorkPeriod, PeriodPart) -> Unit,
     onDeletePeriod: (WorkPeriod) -> Unit,
-    contentColor: Color = MaterialTheme.colors.primary,
-    backgroundColor: Color = MaterialTheme.colors.onPrimary,
+    contentColor: Color = MaterialTheme.colorScheme.primary,
+    backgroundColor: Color = MaterialTheme.colorScheme.onPrimary,
 ) {
     dayWorkInfo.periods.forEach {
         OutlinedButton(
             border = BorderStroke(2.dp, contentColor),
             modifier = modifier,
             shape = RoundedButtonShapes.medium,
-            elevation = ButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp, 0.dp),
             onClick = {},
-            colors = ButtonDefaults.buttonColors(
-                backgroundColor = backgroundColor,
+            colors = ButtonDefaults.outlinedButtonColors(
+                containerColor = backgroundColor,
                 contentColor = contentColor
             )
         ) {
@@ -227,7 +226,7 @@ private fun ColumnScope.Periods(
                             }
                         )
                         .align(Alignment.Center),
-                    imageVector = Icons.Default.Delete,
+                    painter = painterResource(id = R.drawable.delete),
                     contentDescription = null,
                     tint = PrimaryVariant
                 )

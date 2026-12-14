@@ -4,8 +4,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material.MaterialTheme
-import androidx.compose.material.Text
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -31,25 +31,25 @@ fun LabelAndRange(
         Text(
             modifier = Modifier.weight(0.7f),
             text = label,
-            style = MaterialTheme.typography.body2,
-            color = MaterialTheme.colors.primary
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.primary
         )
         Row(modifier = Modifier.weight(0.3f), horizontalArrangement = Arrangement.End) {
             Text(
                 modifier = Modifier.clickable(onClick = onStartTimeClick),
                 text = startTime.toString(),
-                style = MaterialTheme.typography.body2,
+                style = MaterialTheme.typography.bodyMedium,
                 color = SurfaceDisabled
             )
             Text(
                 text = "-",
-                style = MaterialTheme.typography.body2,
+                style = MaterialTheme.typography.bodyMedium,
                 color = SurfaceDisabled
             )
             Text(
                 modifier = Modifier.clickable(onClick = onEndTimeClick),
                 text = endTime.toString(),
-                style = MaterialTheme.typography.body2,
+                style = MaterialTheme.typography.bodyMedium,
                 color = SurfaceDisabled
             )
         }

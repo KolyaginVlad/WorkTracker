@@ -7,11 +7,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.Button
-import androidx.compose.material.ButtonDefaults
-import androidx.compose.material.MaterialTheme
-import androidx.compose.material.OutlinedButton
-import androidx.compose.material.Text
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -59,13 +59,13 @@ fun PickerDialog(
     Dialog(onDismissRequest = onCancel) {
         Column(
             modifier = modifier
-                .background(MaterialTheme.colors.background, shape = RoundedButtonShapes.medium)
+                .background(MaterialTheme.colorScheme.background, shape = RoundedButtonShapes.medium)
                 .padding(12.dp)
         ) {
             Text(
                 modifier = Modifier.fillMaxWidth(),
                 text = title,
-                style = MaterialTheme.typography.subtitle1,
+                style = MaterialTheme.typography.titleMedium,
                 color = PrimaryVariant,
                 textAlign = TextAlign.Center,
             )
@@ -76,7 +76,7 @@ fun PickerDialog(
                     items = hours,
                     state = hourPickerState,
                     startIndex = startHourIndex,
-                    textStyle = MaterialTheme.typography.h5.copy(
+                    textStyle = MaterialTheme.typography.titleLarge.copy(
                         color = Primary
                     ),
                     dividerColor = Primary,
@@ -86,7 +86,7 @@ fun PickerDialog(
                     items = minutes,
                     state = minutePickerState,
                     startIndex = startMinuteIndex,
-                    textStyle = MaterialTheme.typography.h5.copy(
+                    textStyle = MaterialTheme.typography.titleLarge.copy(
                         color = Primary
                     ),
                     dividerColor = Primary,
@@ -97,21 +97,20 @@ fun PickerDialog(
                 Button(
                     modifier = Modifier.weight(1f),
                     enabled = selected in min..max,
-                    elevation = ButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp, 0.dp),
                     shape = RoundedButtonShapes.medium,
                     onClick = {
                         onTimePicked(selected)
                     },
                     colors = ButtonDefaults.buttonColors(
-                        backgroundColor = Primary,
-                        disabledBackgroundColor = PrimaryVariantDisabled,
-                        disabledContentColor = MaterialTheme.colors.background,
-                        contentColor = MaterialTheme.colors.background
+                        containerColor = Primary,
+                        disabledContainerColor = PrimaryVariantDisabled,
+                        disabledContentColor = MaterialTheme.colorScheme.background,
+                        contentColor = MaterialTheme.colorScheme.background
                     )
                 ) {
                     Text(
                         modifier = Modifier.padding(vertical = 8.dp),
-                        style = MaterialTheme.typography.button,
+                        style = MaterialTheme.typography.labelLarge,
                         text = stringResource(id = R.string.apply),
                     )
                 }
@@ -120,16 +119,15 @@ fun PickerDialog(
                     modifier = Modifier.weight(1f),
                     border = BorderStroke(2.dp, Primary),
                     shape = RoundedButtonShapes.medium,
-                    elevation = ButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp, 0.dp),
                     onClick = onCancel,
-                    colors = ButtonDefaults.buttonColors(
-                        backgroundColor = OnPrimaryHighEmphasis,
+                    colors = ButtonDefaults.outlinedButtonColors(
+                        containerColor = OnPrimaryHighEmphasis,
                         contentColor = Primary,
                     )
                 ) {
                     Text(
                         modifier = Modifier.padding(vertical = 8.dp),
-                        style = MaterialTheme.typography.button,
+                        style = MaterialTheme.typography.labelLarge,
                         text = stringResource(id = R.string.cancel),
                     )
                 }

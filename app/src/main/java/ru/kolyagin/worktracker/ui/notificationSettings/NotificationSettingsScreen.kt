@@ -8,16 +8,18 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.MaterialTheme
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
@@ -25,13 +27,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.google.android.material.timepicker.MaterialTimePicker
-import com.google.android.material.timepicker.TimeFormat
-import com.ramcosta.composedestinations.annotation.Destination
-import com.ramcosta.composedestinations.navigation.DestinationsNavigator
-import com.ramcosta.composedestinations.navigation.EmptyDestinationsNavigator
 import ru.kolyagin.worktracker.R
 import ru.kolyagin.worktracker.domain.models.Time
 import ru.kolyagin.worktracker.ui.notificationSettings.content.DinnerCard
@@ -39,38 +36,44 @@ import ru.kolyagin.worktracker.ui.notificationSettings.content.EndWorkCard
 import ru.kolyagin.worktracker.ui.notificationSettings.content.MorningCard
 import ru.kolyagin.worktracker.ui.notificationSettings.content.StartWorkCard
 import ru.kolyagin.worktracker.ui.theme.WorkTrackerTheme
-import ru.kolyagin.worktracker.ui.utils.BaseMaterialTimePickerBuilder
-import ru.kolyagin.worktracker.ui.utils.rememberFragmentManager
 import ru.kolyagin.worktracker.ui.views.PickerDialog
 import ru.kolyagin.worktracker.ui.views.Spacer
+import ru.kolyagin.worktracker.ui.views.NavigationBarsSpacer
+import ru.kolyagin.worktracker.ui.views.TimePickerRequest
 import ru.kolyagin.worktracker.ui.views.TopBar
+import ru.kolyagin.worktracker.ui.views.WorkTimePickerDialog
 
-@Destination
 @Composable
 fun NotificationSettingsScreen(
-    navigator: DestinationsNavigator,
+    onBack: () -> Unit,
     viewModel: NotificationSettingsViewModel = hiltViewModel()
 ) {
-    val fragmentManager = rememberFragmentManager()
     val state by viewModel.screenState.collectAsStateWithLifecycle()
+    var timePickerRequest by remember { mutableStateOf<TimePickerRequest?>(null) }
+
     LaunchedEffect(Unit) {
         viewModel.event.collect { event ->
             when (event) {
                 is NotificationSettingsEvent.ShowTimePicker -> {
-                   BaseMaterialTimePickerBuilder
-                        .setHour(event.time.hours)
-                        .setMinute(event.time.minutes)
-                        .build().apply {
-                            addOnPositiveButtonClickListener {
-                                event.onTimePick(Time(hour, minute))
-                            }
-                            show(fragmentManager, "NotificationSettingsScreen")
-                        }
-
+                    timePickerRequest = TimePickerRequest(event.time) { picked ->
+                        event.onTimePick(picked)
+                        timePickerRequest = null
+                    }
                 }
             }
         }
     }
+
+    if (timePickerRequest != null) {
+        val request = timePickerRequest!!
+        key(request.initialTime.hours, request.initialTime.minutes) {
+            WorkTimePickerDialog(
+                request = request,
+                onDismiss = { timePickerRequest = null }
+            )
+        }
+    }
+
     if (state.morningOffsetDialogVisible) {
         PickerDialog(
             time = state.morningOffset,
@@ -105,8 +108,8 @@ fun NotificationSettingsScreen(
         )
     }
     NotificationSettingsScreenContent(
-        navigator = navigator,
         state = state,
+        onBack = onBack,
         onMorningNotificationEnableChange = viewModel::onMorningNotificationEnableChange,
         onMorningStartTimeClick = viewModel::onMorningStartTimeClick,
         onMorningEndTimeClick = viewModel::onMorningEndTimeClick,
@@ -122,8 +125,8 @@ fun NotificationSettingsScreen(
 
 @Composable
 private fun NotificationSettingsScreenContent(
-    navigator: DestinationsNavigator,
     state: NotificationSettingsScreenState,
+    onBack: () -> Unit,
     onMorningNotificationEnableChange: (Boolean) -> Unit,
     onMorningStartTimeClick: () -> Unit,
     onMorningEndTimeClick: () -> Unit,
@@ -135,7 +138,6 @@ private fun NotificationSettingsScreenContent(
     onEndWorkNotificationEnableChange: (Boolean) -> Unit,
     onEndWorkOffsetClick: () -> Unit,
 ) {
-    val toolbarHeight = 100.dp
     val scrollState = rememberScrollState()
     Box(
         modifier = Modifier
@@ -155,10 +157,9 @@ private fun NotificationSettingsScreenContent(
         ) {
             TopBar(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .height(toolbarHeight),
+                    .fillMaxWidth(),
                 title = stringResource(id = R.string.notification_settings),
-                onBackPressed = navigator::navigateUp
+                onBackPressed = onBack
             )
             Spacer(size = 40.dp)
             Column(
@@ -166,7 +167,7 @@ private fun NotificationSettingsScreenContent(
                     .fillMaxWidth()
                     .fillMaxHeight()
                     .clip(RoundedCornerShape(topStart = 56.dp, topEnd = 56.dp))
-                    .background(MaterialTheme.colors.background)
+                    .background(MaterialTheme.colorScheme.background)
                     .padding(top = 16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
@@ -207,15 +208,14 @@ private fun NotificationSettingsScreenContent(
                 EndWorkCard(
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(horizontal = 16.dp)
-                        .padding(bottom = 12.dp),
+                        .padding(horizontal = 16.dp),
                     offset = state.endWorkOffset,
                     isEnable = state.isEndWorkNotificationEnable,
                     onOffsetClick = onEndWorkOffsetClick,
                     onEnableChange = onEndWorkNotificationEnableChange
                 )
+                NavigationBarsSpacer()
             }
-
         }
     }
 }
@@ -225,9 +225,18 @@ private fun NotificationSettingsScreenContent(
 private fun NotificationSettingsPreview() {
     WorkTrackerTheme {
         NotificationSettingsScreenContent(
-            navigator = EmptyDestinationsNavigator,
             state = NotificationSettingsScreenState(),
-            {}, {}, {}, {}, {}, {}, {}, {}, {}, {},
+            onBack = {},
+            onMorningNotificationEnableChange = {},
+            onMorningStartTimeClick = {},
+            onMorningEndTimeClick = {},
+            onMorningOffsetClick = {},
+            onDinnerNotificationEnableChange = {},
+            onDinnerTimeClick = {},
+            onStartWorkNotificationEnableChange = {},
+            onStartWorkOffsetClick = {},
+            onEndWorkNotificationEnableChange = {},
+            onEndWorkOffsetClick = {},
         )
     }
 }

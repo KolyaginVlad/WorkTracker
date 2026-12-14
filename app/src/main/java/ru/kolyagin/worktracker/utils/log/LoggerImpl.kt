@@ -3,8 +3,7 @@ package ru.kolyagin.worktracker.utils.log
 import android.os.Bundle
 import android.util.Log
 import com.google.firebase.analytics.FirebaseAnalytics
-import com.google.firebase.crashlytics.ktx.crashlytics
-import com.google.firebase.ktx.Firebase
+import com.google.firebase.crashlytics.FirebaseCrashlytics
 import ru.kolyagin.worktracker.utils.analytics.AnalyticsEvent
 import java.io.Serializable
 import javax.inject.Inject
@@ -15,7 +14,7 @@ class LoggerImpl @Inject constructor(
 
     override fun error(throwable: Throwable) {
         throwable.printStackTrace()
-        Firebase.crashlytics.recordException(throwable)
+        FirebaseCrashlytics.getInstance().recordException(throwable)
     }
 
     override fun error(message: String) {

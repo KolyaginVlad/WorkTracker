@@ -4,17 +4,16 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import ru.kolyagin.worktracker.domain.models.TimeWithSeconds
 import ru.kolyagin.worktracker.domain.repositories.WorkStatisticRepository
 import ru.kolyagin.worktracker.utils.base.BaseViewModel
+import ru.kolyagin.worktracker.utils.base.Event
 import ru.kolyagin.worktracker.utils.log.Logger
 import java.time.LocalDate
-import java.time.LocalTime
-import java.time.ZoneOffset
 import javax.inject.Inject
 
 @HiltViewModel
 class StatisticViewModel @Inject constructor(
     logger: Logger,
     private val workStatisticRepository: WorkStatisticRepository,
-) : BaseViewModel<StatisticScreenState, StatisticScreenEvent>(StatisticScreenState(), logger) {
+) : BaseViewModel<StatisticScreenState, Event>(StatisticScreenState(), logger) {
 
     init {
         launchViewModelScope {
@@ -29,18 +28,6 @@ class StatisticViewModel @Inject constructor(
                 }
             }
         }
-    }
-
-    fun onShowDatePicker() {
-        trySendEvent(
-            StatisticScreenEvent.ShowRangePicker(
-                currentState.startDate.atTime(LocalTime.MIN).toEpochSecond(
-                    ZoneOffset.UTC
-                ).times(1000), currentState.endDate.atTime(LocalTime.MIN).toEpochSecond(
-                    ZoneOffset.UTC
-                ).times(1000)
-            )
-        )
     }
 
     fun onSelectRange(start: LocalDate, end: LocalDate) {

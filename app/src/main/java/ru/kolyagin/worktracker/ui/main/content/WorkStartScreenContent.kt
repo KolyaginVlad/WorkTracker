@@ -4,10 +4,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.Button
-import androidx.compose.material.ButtonDefaults
-import androidx.compose.material.MaterialTheme
-import androidx.compose.material.Text
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -45,7 +45,7 @@ fun WorkStartScreenContent(
         val disablseColor: Color
         if (!state.late) {
             title = stringResource(id = R.string.time_before_work)
-            textColor = MaterialTheme.colors.primaryVariant
+            textColor = MaterialTheme.colorScheme.primary
             disablseColor = PrimaryVariantDisabled
         } else {
             title = stringResource(
@@ -96,7 +96,7 @@ fun StartButton(
     onClickStartWork: () -> Unit,
     buttonActive: Boolean,
     startEarly: Boolean,
-    contentColor: Color = MaterialTheme.colors.primaryVariant
+    contentColor: Color = MaterialTheme.colorScheme.primary
 ) {
     Row(
         modifier = modifier
@@ -104,19 +104,18 @@ fun StartButton(
         Button(
             enabled = buttonActive,
             modifier = Modifier.fillMaxWidth(),
-            elevation = ButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp, 0.dp),
             shape = RoundedButtonShapes.medium,
             onClick = onClickStartWork,
             colors = ButtonDefaults.buttonColors(
-                backgroundColor = contentColor,
-                disabledBackgroundColor = PrimaryVariantDisabled,
-                disabledContentColor = MaterialTheme.colors.background,
-                contentColor = MaterialTheme.colors.background
+                containerColor = contentColor,
+                disabledContainerColor = PrimaryVariantDisabled,
+                disabledContentColor = MaterialTheme.colorScheme.background,
+                contentColor = MaterialTheme.colorScheme.background
             )
         ) {
             Text(
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 20.dp),
-                style = MaterialTheme.typography.button,
+                style = MaterialTheme.typography.labelLarge,
                 text = if (startEarly) stringResource(id = R.string.work_start_early)
                 else stringResource(
                     id = R.string.work_start

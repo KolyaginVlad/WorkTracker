@@ -8,10 +8,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material.Divider
-import androidx.compose.material.LocalContentColor
-import androidx.compose.material.LocalTextStyle
-import androidx.compose.material.Text
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.LocalTextStyle
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
@@ -97,12 +97,12 @@ fun Picker(
             }
         }
 
-        Divider(
+        HorizontalDivider(
             color = dividerColor,
             modifier = Modifier.offset(y = itemHeightDp * visibleItemsMiddle)
         )
 
-        Divider(
+        HorizontalDivider(
             color = dividerColor,
             modifier = Modifier.offset(y = itemHeightDp * (visibleItemsMiddle + 1))
         )
