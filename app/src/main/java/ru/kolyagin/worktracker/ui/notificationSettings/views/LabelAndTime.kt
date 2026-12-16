@@ -5,8 +5,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material.MaterialTheme
-import androidx.compose.material.Text
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -31,13 +31,13 @@ fun LabelAndTime(
         Text(
             modifier = Modifier.fillMaxWidth(0.7f),
             text = label,
-            style = MaterialTheme.typography.body2,
-            color = MaterialTheme.colors.primary
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.primary
         )
         Text(
             modifier = Modifier.clickable(onClick = onTimeClick),
             text = time.toString(),
-            style = MaterialTheme.typography.body2,
+            style = MaterialTheme.typography.bodyMedium,
             color = SurfaceDisabled,
             textAlign = TextAlign.End
         )

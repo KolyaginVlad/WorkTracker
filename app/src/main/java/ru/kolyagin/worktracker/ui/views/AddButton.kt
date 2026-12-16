@@ -3,10 +3,10 @@ package ru.kolyagin.worktracker.ui.views
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.ButtonDefaults
-import androidx.compose.material.Icon
-import androidx.compose.material.MaterialTheme
-import androidx.compose.material.OutlinedButton
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -21,8 +21,8 @@ import ru.kolyagin.worktracker.ui.theme.RoundedButtonShapes
 fun AddButton(
     day: Int,
     modifier: Modifier,
-    contentColor: Color = MaterialTheme.colors.primary,
-    backgroundColor: Color = MaterialTheme.colors.onPrimary,
+    contentColor: Color = MaterialTheme.colorScheme.primary,
+    backgroundColor: Color = MaterialTheme.colorScheme.onPrimary,
     onAddPeriod: (Int) -> Unit,
     height: Dp = 19.dp,
     width: Dp = 16.dp,
@@ -31,10 +31,9 @@ fun AddButton(
         border = BorderStroke(2.dp, contentColor),
         modifier = modifier,
         shape = RoundedButtonShapes.medium,
-        elevation = ButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp, 0.dp),
         onClick = remember(day) { { onAddPeriod(day) } },
-        colors = ButtonDefaults.buttonColors(
-            backgroundColor = backgroundColor,
+        colors = ButtonDefaults.outlinedButtonColors(
+            containerColor = backgroundColor,
             contentColor = contentColor,
         )
     ) {

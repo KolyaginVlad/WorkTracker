@@ -3,7 +3,7 @@ package ru.kolyagin.worktracker.ui.main.content
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.MaterialTheme
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -53,9 +53,9 @@ fun WorkingScreenContent(
                 .padding(horizontal = 12.dp),
             onClick = onClickStartPause,
             text = stringResource(id = R.string.pause_work),
-            backgroundColor = MaterialTheme.colors.secondary,
-            contentColor = MaterialTheme.colors.onSecondary,
-            borderColor = MaterialTheme.colors.secondary
+            backgroundColor = MaterialTheme.colorScheme.secondary,
+            contentColor = MaterialTheme.colorScheme.onSecondary,
+            borderColor = MaterialTheme.colorScheme.secondary
         )
         if (state.isDinnerEnable) {
             Spacer(12.dp)
@@ -65,9 +65,9 @@ fun WorkingScreenContent(
                     .padding(horizontal = 12.dp),
                 onClick = onClickGoToDinner,
                 text = stringResource(id = R.string.start_lunch),
-                backgroundColor = MaterialTheme.colors.secondary,
-                contentColor = MaterialTheme.colors.onSecondary,
-                borderColor = MaterialTheme.colors.secondary
+                backgroundColor = MaterialTheme.colorScheme.secondary,
+                contentColor = MaterialTheme.colorScheme.onSecondary,
+                borderColor = MaterialTheme.colorScheme.secondary
             )
         }
         EventList(
@@ -86,9 +86,9 @@ fun WorkingScreenContent(
                 .padding(horizontal = 12.dp),
             onClick = onClickEndWork,
             text = stringResource(id = R.string.finish_work),
-            backgroundColor = MaterialTheme.colors.primaryVariant,
-            borderColor = MaterialTheme.colors.primaryVariant,
-            contentColor = MaterialTheme.colors.onSecondary
+            backgroundColor = MaterialTheme.colorScheme.primary,
+            borderColor = MaterialTheme.colorScheme.primary,
+            contentColor = MaterialTheme.colorScheme.onSecondary
         )
     }
 }

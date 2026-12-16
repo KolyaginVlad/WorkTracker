@@ -4,7 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.MaterialTheme
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -36,7 +36,7 @@ fun DinneringScreenContent(
 ) {
     Column(
         modifier = Modifier
-            .background(MaterialTheme.colors.secondary)
+            .background(MaterialTheme.colorScheme.secondary)
             .padding(bottom = 12.dp)
     ) {
         HeaderDay(
@@ -44,13 +44,13 @@ fun DinneringScreenContent(
                 .fillMaxWidth()
                 .padding(start = 17.dp, top = 26.dp, end = 28.dp, bottom = 15.dp),
             day = state.day,
-            contentColor = MaterialTheme.colors.onSecondary,
-            backgroundColor = MaterialTheme.colors.secondary
+            contentColor = MaterialTheme.colorScheme.onSecondary,
+            backgroundColor = MaterialTheme.colorScheme.secondary
         )
         WorkTimer(
             time = state.time,
             title = stringResource(id = R.string.time_dinnering),
-            primaryColor = MaterialTheme.colors.onSecondary,
+            primaryColor = MaterialTheme.colorScheme.onSecondary,
             disableColor = SurfaceDisabled,
         )
         Button(
@@ -59,9 +59,9 @@ fun DinneringScreenContent(
                 .padding(horizontal = 12.dp),
             onClick = onClickReturnFromDinner,
             text = stringResource(id = R.string.continue_work),
-            backgroundColor = MaterialTheme.colors.onPrimary,
-            contentColor = MaterialTheme.colors.primary,
-            borderColor = MaterialTheme.colors.onPrimary
+            backgroundColor = MaterialTheme.colorScheme.onPrimary,
+            contentColor = MaterialTheme.colorScheme.primary,
+            borderColor = MaterialTheme.colorScheme.onPrimary
         )
         EventList(
             modifier = Modifier
@@ -72,8 +72,8 @@ fun DinneringScreenContent(
             onAddPeriod = onAddPeriod,
             day = state.day.ordinal,
             onClickEvent = onClickEvent,
-            contentColor = MaterialTheme.colors.onSecondary,
-            backgroundColor = MaterialTheme.colors.secondary
+            contentColor = MaterialTheme.colorScheme.onSecondary,
+            backgroundColor = MaterialTheme.colorScheme.secondary
         )
         Button(
             modifier = Modifier
@@ -81,8 +81,8 @@ fun DinneringScreenContent(
                 .padding(horizontal = 12.dp, vertical = 0.dp),
             onClick = onClickEndWork,
             text = stringResource(id = R.string.finish_work),
-            backgroundColor = MaterialTheme.colors.secondary,
-            contentColor = MaterialTheme.colors.onSecondary
+            backgroundColor = MaterialTheme.colorScheme.secondary,
+            contentColor = MaterialTheme.colorScheme.onSecondary
         )
     }
 }

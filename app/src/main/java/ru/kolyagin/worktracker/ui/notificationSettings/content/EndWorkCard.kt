@@ -5,8 +5,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.Card
-import androidx.compose.material.Divider
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -28,7 +29,7 @@ fun EndWorkCard(
     Card(
         modifier = modifier,
         shape = RoundedCornerShape(40.dp),
-        backgroundColor = OnPrimaryHighEmphasis
+        colors = CardDefaults.cardColors(containerColor = OnPrimaryHighEmphasis)
     ) {
         Column(
             modifier = Modifier.padding(vertical = 40.dp, horizontal = 12.dp),
@@ -40,7 +41,7 @@ fun EndWorkCard(
                 value = isEnable,
                 onCheck = onEnableChange
             )
-            Divider(Modifier.padding(horizontal = 12.dp))
+            HorizontalDivider(Modifier.padding(horizontal = 12.dp))
             LabelAndTime(
                 modifier = modifier.fillMaxWidth(),
                 label = stringResource(id = R.string.end_offset),

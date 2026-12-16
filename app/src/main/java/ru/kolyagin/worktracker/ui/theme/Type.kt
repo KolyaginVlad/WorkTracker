@@ -1,6 +1,6 @@
 package ru.kolyagin.worktracker.ui.theme
 
-import androidx.compose.material.Typography
+import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -14,70 +14,94 @@ val robotoFamily = FontFamily(listOf(
     Font(R.font.roboto_regular, weight = FontWeight.Normal)
 ))
 
-// Set of Material typography styles to start with
+private val BaseTextStyle = TextStyle(fontFamily = robotoFamily)
+
 val Typography = Typography(
-    defaultFontFamily = robotoFamily,
-    h1 = TextStyle(
+    displayLarge = BaseTextStyle.copy(
         fontWeight = FontWeight.Light,
-        fontSize = 96.sp,
-        letterSpacing = (-1.5).sp
+        fontSize = 57.sp,
+        lineHeight = 64.sp,
+        letterSpacing = (-0.25).sp
     ),
-    h2 = TextStyle(
+    displayMedium = BaseTextStyle.copy(
         fontWeight = FontWeight.Light,
         fontSize = 60.sp,
+        lineHeight = 66.sp,
         letterSpacing = (-0.5).sp
     ),
-    h3 = TextStyle(
+    displaySmall = BaseTextStyle.copy(
         fontWeight = FontWeight.Normal,
-        fontSize = 48.sp
+        fontSize = 48.sp,
+        lineHeight = 52.sp
     ),
-    h4 = TextStyle(
+    headlineLarge = BaseTextStyle.copy(
         fontWeight = FontWeight.Normal,
-        fontSize = 34.sp
+        fontSize = 40.sp,
+        lineHeight = 48.sp
     ),
-    h5 = TextStyle(
+    headlineMedium = BaseTextStyle.copy(
+        fontWeight = FontWeight.Normal,
+        fontSize = 34.sp,
+        lineHeight = 40.sp
+    ),
+    headlineSmall = BaseTextStyle.copy(
         fontWeight = FontWeight.Normal,
         fontSize = 24.sp,
+        lineHeight = 32.sp,
         letterSpacing = 0.18.sp
     ),
-    h6 = TextStyle(
-        fontWeight = FontWeight.Medium,
-        fontSize = 20.sp,
-        letterSpacing = 0.15.sp
+    titleLarge = BaseTextStyle.copy(
+        fontWeight = FontWeight.Normal,
+        fontSize = 24.sp,
+        lineHeight = 32.sp,
+        letterSpacing = 0.18.sp
     ),
-    subtitle1 = TextStyle(
+    titleMedium = BaseTextStyle.copy(
         fontWeight = FontWeight.Normal,
         fontSize = 16.sp,
+        lineHeight = 24.sp,
         letterSpacing = 0.18.sp
     ),
-    subtitle2 = TextStyle(
+    titleSmall = BaseTextStyle.copy(
         fontWeight = FontWeight.Medium,
         fontSize = 14.sp,
+        lineHeight = 20.sp,
         letterSpacing = 0.15.sp
     ),
-    body1 = TextStyle(
+    bodyLarge = BaseTextStyle.copy(
         fontWeight = FontWeight.Normal,
         fontSize = 16.sp,
+        lineHeight = 24.sp,
         letterSpacing = 0.5.sp
     ),
-    body2 = TextStyle(
+    bodyMedium = BaseTextStyle.copy(
         fontWeight = FontWeight.Normal,
         fontSize = 14.sp,
+        lineHeight = 20.sp,
         letterSpacing = 0.25.sp
     ),
-    caption = TextStyle(
+    bodySmall = BaseTextStyle.copy(
         fontWeight = FontWeight.Normal,
         fontSize = 12.sp,
+        lineHeight = 16.sp,
         letterSpacing = 0.4.sp
     ),
-    overline = TextStyle(
-        fontWeight = FontWeight.Normal,
-        fontSize = 10.sp,
-        letterSpacing = 1.5.sp
-    ),
-    button = TextStyle(
+    labelLarge = BaseTextStyle.copy(
         fontWeight = FontWeight.Medium,
         fontSize = 14.sp,
+        lineHeight = 20.sp,
         letterSpacing = 1.25.sp
+    ),
+    labelMedium = BaseTextStyle.copy(
+        fontWeight = FontWeight.Normal,
+        fontSize = 10.sp,
+        lineHeight = 16.sp,
+        letterSpacing = 1.5.sp
+    ),
+    labelSmall = BaseTextStyle.copy(
+        fontWeight = FontWeight.Normal,
+        fontSize = 10.sp,
+        lineHeight = 16.sp,
+        letterSpacing = 1.5.sp
     ),
 )

@@ -5,8 +5,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material.MaterialTheme
-import androidx.compose.material.Text
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -60,13 +60,13 @@ private fun RowScope.TimerPart(
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Text(
             text = "%02d".format(partValue),
-            style = MaterialTheme.typography.h2,
+            style = MaterialTheme.typography.displayMedium,
             color = if (partValue == 0) disableColor
             else primaryColor
         )
         Text(
             text = partLabel,
-            style = MaterialTheme.typography.subtitle1,
+            style = MaterialTheme.typography.titleMedium,
             color = disableColor
         )
     }

@@ -3,8 +3,8 @@ package ru.kolyagin.worktracker.ui.views
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.MaterialTheme
-import androidx.compose.material.Text
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -18,9 +18,9 @@ import ru.kolyagin.worktracker.ui.theme.PrimaryVariantDisabled
 fun WorkTimer(
     time: TimeWithSeconds?,
     title: String,
-    primaryColor: Color = MaterialTheme.colors.primaryVariant,
+    primaryColor: Color = MaterialTheme.colorScheme.primary,
     disableColor: Color = PrimaryVariantDisabled,
-    titleStyle: TextStyle = MaterialTheme.typography.h5,
+    titleStyle: TextStyle = MaterialTheme.typography.titleLarge,
 ) {
     time?.let {
         Column(modifier = Modifier.fillMaxWidth()) {
